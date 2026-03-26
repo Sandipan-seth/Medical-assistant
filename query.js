@@ -8,8 +8,11 @@ const rl = readline.createInterface({
 
 while (true) {
     const question = await new Promise((resolve) => {
-        rl.question("Ask: ", resolve);
+        rl.question("❔Ask: ", resolve);
     });
+    if (question === "exit" || question === "quit" || question === "q") {
+        break;
+    }
     const answer = await askQuestion(question);
-    console.log(answer);
+    console.log("🤖", answer);
 }
